@@ -42,8 +42,8 @@ let package = Package(
       exact: "9.3.1"
     ),
     .package(
-      url: "https://github.com/googleads/googleads-mobile-ios-mediation-moloco.git",
-      exact: "4.4.100"
+      url: "https://github.com/moloco/moloco-sdk-ios-spm.git",
+      exact: "4.4.1"
     ),
   ],
   targets: [
@@ -57,8 +57,14 @@ let package = Package(
         .product(name: "MintegralAdapterTarget", package: "googleads-mobile-ios-mediation-mintegral"),
         .product(name: "PangleAdapterTarget", package: "googleads-mobile-ios-mediation-pangle"),
         .product(name: "UnityAdapterTarget", package: "googleads-mobile-ios-mediation-unity"),
-        .product(name: "MolocoAdapterTarget", package: "googleads-mobile-ios-mediation-moloco"),
+        "MolocoAdapter",
+        .product(name: "MolocoSDK", package: "moloco-sdk-ios-spm"),
       ],
+    ),
+    .binaryTarget(
+      name: "MolocoAdapter",
+      url: "https://dl.google.com/googleadmobadssdk/mediation/ios/Moloco/MolocoAdapter-4.4.1.0.zip",
+      checksum: "9cd511bf4ed7b94b735dcf73d90e6df204fc4a4e791ea177cdea2cbdce6f785c"
     ),
   ]
 )
